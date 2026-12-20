@@ -1,0 +1,5 @@
+{% extends 'payroll/base.html' %}{% block content %}
+<h1>Import salary spreadsheet</h1>
+<p>Select the payroll month and the original November-format Excel file. Existing payroll for the same employee and month will be updated. Duplicate IDs stop the import. Missing IDs are matched using a generated reference based on the employee name.</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button type="submit">Upload and import</button></form>
+{% endblock %}

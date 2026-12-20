@@ -1,0 +1,6 @@
+{% extends 'payroll/base.html' %}{% block content %}
+<h1>Payroll dashboard</h1><div class="panel">Registered employees: {{ employees }} | Payroll records: {{ rows|length }}</div>
+<form method="get"><label>Filter by month (first day)</label><input type="date" name="period" value="{{ period }}"><button>Filter</button> <a href="/">Clear</a></form>
+<p><a href="{% url 'export' %}{% if period %}?period={{ period|urlencode }}{% endif %}">Download Excel</a></p>
+<div class="scroll"><table><tr><th>Employee</th><th>Month</th><th>Salary</th><th>Net pay</th><th>Allowances</th><th>Total pay</th><th>Payslip</th></tr>
+{% for p in rows %}<tr><td>{{ p.employee }}</td><td>{{ p.period|date:"F Y" }}</td><td>{{ p.salary }}</td><td>{{ p.net_pay }}</td><td>{{ p.allowances }}</td><td>{{ p.total_pay }}</td><td><a href="{% url 'payslip' p.pk %}">View</a></td></tr>{% empty %}<tr><td colspan="7">No payroll records yet.</td></tr>{% endfor %}</table></div>{% endblock %}

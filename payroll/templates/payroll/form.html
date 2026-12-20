@@ -1,0 +1,1 @@
+{% extends 'payroll/base.html' %}{% block content %}<h1>{{ heading }}</h1><div class="panel"><form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Save</button></form></div>{% endblock %}
