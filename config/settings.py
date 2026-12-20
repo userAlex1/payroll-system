@@ -6,6 +6,7 @@ DEBUG = True
 ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1",
+    "django-payroll-system-eap700ash-useralex1s-projects.vercel.app",
     ".vercel.app",
 ]
 INSTALLED_APPS = ['django.contrib.admin','django.contrib.auth','django.contrib.contenttypes','django.contrib.sessions','django.contrib.messages','django.contrib.staticfiles','payroll']
